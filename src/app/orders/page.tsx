@@ -13,9 +13,16 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useCanteen } from "@/providers/CanteenProvider";
 import { cn } from "@/lib/utils";
 import type { OrderStatus } from "@/lib/data";
+import { useEffect, useState } from "react";
 
 export default function OrdersPage() {
   const { orders } = useCanteen();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
+
   // For now, we assume a single user 'user123'. In a real app, you'd get this from auth.
   const userOrders = orders.filter((order) => order.userId === "user123");
 
@@ -73,7 +80,7 @@ export default function OrdersPage() {
                             Order #{order.id.slice(-6)}
                           </span>
                            <span className="text-sm text-muted-foreground">
-                            {order.date.toLocaleDateString()} - {order.date.toLocaleTimeString()}
+                            {isClient ? `${order.date.toLocaleDateString()} - ${order.date.toLocaleTimeString()}` : '...'}
                           </span>
                         </div>
                         <div className="flex items-center gap-4 pr-4">

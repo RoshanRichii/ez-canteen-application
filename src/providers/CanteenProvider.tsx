@@ -29,53 +29,55 @@ interface CanteenContextType {
 
 const CanteenContext = createContext<CanteenContextType | undefined>(undefined);
 
-const isClient = typeof window !== "undefined";
-
 export const CanteenProvider = ({ children }: { children: ReactNode }) => {
   const { toast } = useToast();
-  const [menuItems, setMenuItems] = useState<MenuItem[]>(() => {
-    if (!isClient) return initialMenuItems;
-    const savedMenu = localStorage.getItem("menuItems");
-    return savedMenu ? JSON.parse(savedMenu) : initialMenuItems;
-  });
-
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    if (!isClient) return [];
-    const savedCart = localStorage.getItem("cart");
-    return savedCart ? JSON.parse(savedCart) : [];
-  });
-
-  const [orders, setOrders] = useState<Order[]>(() => {
-    if (!isClient) return [];
-    const savedOrders = localStorage.getItem("orders");
-    return savedOrders
-      ? JSON.parse(savedOrders).map((o: Order) => ({
-          ...o,
-          date: new Date(o.date),
-        }))
-      : [];
-  });
-
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(initialMenuItems);
+  const [cart, setCart] = useState<CartItem[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
   const [adminRole, setAdminRole] = useState<UserRole | null | undefined>(undefined);
 
-  useEffect(() => {
+   useEffect(() => {
+    const savedMenu = localStorage.getItem("menuItems");
+    if (savedMenu) {
+      setMenuItems(JSON.parse(savedMenu));
+    }
+
+    const savedCart = localStorage.getItem("cart");
+    if (savedCart) {
+      setCart(JSON.parse(savedCart));
+    }
+
+    const savedOrders = localStorage.getItem("orders");
+     if (savedOrders) {
+        setOrders(JSON.parse(savedOrders).map((o: Order) => ({
+          ...o,
+          date: new Date(o.date),
+        })));
+     }
+    
     setAdminRole(localStorage.getItem("userRole") as UserRole | null);
   }, []);
 
   useEffect(() => {
-    if (isClient) localStorage.setItem("menuItems", JSON.stringify(menuItems));
-  }, [menuItems]);
+    if (adminRole !== undefined) {
+      localStorage.setItem("menuItems", JSON.stringify(menuItems));
+    }
+  }, [menuItems, adminRole]);
 
   useEffect(() => {
-    if (isClient) localStorage.setItem("cart", JSON.stringify(cart));
-  }, [cart]);
+     if (adminRole !== undefined) {
+      localStorage.setItem("cart", JSON.stringify(cart));
+    }
+  }, [cart, adminRole]);
 
   useEffect(() => {
-    if (isClient) localStorage.setItem("orders", JSON.stringify(orders));
-  }, [orders]);
+     if (adminRole !== undefined) {
+      localStorage.setItem("orders", JSON.stringify(orders));
+    }
+  }, [orders, adminRole]);
   
   useEffect(() => {
-    if (isClient) {
+    if (adminRole !== undefined) {
       if(adminRole) {
         localStorage.setItem("userRole", adminRole);
       } else if (adminRole === null) {
