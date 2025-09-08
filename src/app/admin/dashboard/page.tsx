@@ -51,6 +51,14 @@ export default function AdminDashboardPage() {
     return 'orders';
   }
 
+  if (adminRole === 'user' || !adminRole) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <p>Redirecting to login...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-muted/40">
       <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
