@@ -12,7 +12,6 @@ import {
 } from "@/components/ui/sheet";
 import { useCanteen } from "@/providers/CanteenProvider";
 import { Separator } from "./ui/separator";
-import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { useRouter } from "next/navigation";
@@ -54,14 +53,6 @@ export function CartSheet({
               <div className="flex flex-col gap-4">
                 {cart.map((item) => (
                   <div key={item.id} className="flex items-start gap-4">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      width={64}
-                      height={64}
-                      className="rounded-md object-cover"
-                      data-ai-hint="food item"
-                    />
                     <div className="flex-1">
                       <p className="font-semibold">{item.name}</p>
                       <p className="text-sm text-muted-foreground">

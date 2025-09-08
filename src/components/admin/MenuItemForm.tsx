@@ -54,7 +54,6 @@ export function MenuItemForm({
       price: parseFloat(price),
       description,
       canteen,
-      image: "https://picsum.photos/600/400",
     };
 
     if (item) {

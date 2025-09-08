@@ -8,10 +8,10 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { useCanteen } from "@/providers/CanteenProvider";
 import { useToast } from "@/hooks/use-toast";
-import Image from "next/image";
 import type { MenuItem } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -28,15 +28,17 @@ export default function CanteenMenuPage() {
   const canteenName = (Array.isArray(params.name) ? params.name[0] : params.name) as "north" | "south";
   
   useEffect(() => {
-    // menuItems are loaded from localStorage in the provider, which takes a moment.
-    // We can stop loading once menuItems has been populated.
+    // This effect now correctly waits for menuItems to be loaded client-side
+    // to avoid hydration mismatch.
     if (menuItems.length > 0) {
       setIsLoading(false);
-    }
-    // Also handle the case where the menu is genuinely empty
-    const savedMenu = localStorage.getItem("menuItems");
-    if(savedMenu) {
-      setIsLoading(false);
+    } else {
+      // If there's no saved menu, it might be the initial load or an empty menu.
+      // We check localStorage directly to be sure. If it's not there, we assume not loading.
+      const savedMenu = localStorage.getItem("menuItems");
+      if (savedMenu === null || savedMenu === "[]") {
+        setIsLoading(false);
+      }
     }
   }, [menuItems]);
 
@@ -83,14 +85,13 @@ export default function CanteenMenuPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {[...Array(4)].map((_, i) => (
               <Card key={i} className="flex flex-col">
-                <CardHeader className="p-0">
-                  <Skeleton className="h-48 w-full rounded-t-lg" />
-                </CardHeader>
-                <CardContent className="p-4 flex-1">
+                <CardHeader>
                   <Skeleton className="h-5 w-3/4 mb-2" />
                   <Skeleton className="h-4 w-full" />
-                </CardContent>
-                <CardFooter className="p-4 flex justify-between items-center">
+                   <Skeleton className="h-4 w-1/2" />
+                </CardHeader>
+                <CardContent className="flex-1"></CardContent>
+                <CardFooter className="flex justify-between items-center">
                   <Skeleton className="h-6 w-1/4" />
                   <Skeleton className="h-10 w-24" />
                 </CardFooter>
@@ -101,19 +102,10 @@ export default function CanteenMenuPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {canteenMenu.map((item) => (
               <Card key={String(item.id)} className={cn("flex flex-col", isOtherCanteenInCart && "opacity-50 pointer-events-none")}>
-                <CardHeader className="p-0">
-                  <div className="relative h-48 w-full">
-                    <Image
-                      src={item.image}
-                      alt={item.name}
-                      fill
-                      className="object-cover rounded-t-lg"
-                      data-ai-hint="food item"
-                    />
-                  </div>
+                <CardHeader>
+                   <CardTitle>{item.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="p-4 flex-1">
-                  <h3 className="font-semibold text-lg">{item.name}</h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     {item.description}
                   </p>
