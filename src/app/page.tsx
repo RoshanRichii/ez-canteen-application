@@ -9,11 +9,11 @@ export default function Home() {
     <main className="relative flex flex-1 flex-col items-center justify-center p-8 overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full -z-10">
         <Image
-          src="https://picsum.photos/seed/foods/1920/1080"
-          alt="A background with various food items"
+          src="https://picsum.photos/seed/indian-food/1920/1080"
+          alt="A background with various Indian food dishes"
           fill
           className="object-cover"
-          data-ai-hint="food spread"
+          data-ai-hint="indian food"
         />
         <div className="absolute top-0 left-0 w-full h-full bg-black/50"></div>
       </div>
