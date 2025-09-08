@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,7 @@ import { Separator } from "./ui/separator";
 import Image from "next/image";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useRouter } from "next/navigation";
 
 export function CartSheet({
   open,
@@ -25,14 +27,16 @@ export function CartSheet({
   const { cart, cartTotal, updateQuantity, placeOrder, clearCart } =
     useCanteen();
   const { toast } = useToast();
+  const router = useRouter();
 
   const handlePlaceOrder = () => {
     placeOrder();
     onOpenChange(false);
     toast({
       title: "Order Placed!",
-      description: "Your order has been sent to the canteen. Thank you!",
+      description: "You can check the status on the 'Your Orders' page.",
     });
+    router.push('/orders');
   };
 
   return (

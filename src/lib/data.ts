@@ -1,3 +1,4 @@
+
 export interface MenuItem {
   id: number;
   name: string;
@@ -86,6 +87,8 @@ export interface CartItem extends MenuItem {
   quantity: number;
 }
 
+export type OrderStatus = "pending" | "in-progress" | "completed";
+
 export interface Order {
   id: string;
   userId: string;
@@ -94,7 +97,7 @@ export interface Order {
   items: CartItem[];
   total: number;
   date: Date;
-  status: "pending" | "completed";
+  status: OrderStatus;
 }
 
 export type AdminRole = 'north' | 'south' | 'ultimate';

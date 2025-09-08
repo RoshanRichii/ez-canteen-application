@@ -1,9 +1,11 @@
+
 "use client";
 
 import type { ReactNode } from "react";
 import React, { createContext, useContext, useState, useEffect } from "react";
-import type { MenuItem, CartItem, Order, UserRole, AdminRole } from "@/lib/data";
+import type { MenuItem, CartItem, Order, UserRole, AdminRole, OrderStatus } from "@/lib/data";
 import { menuItems as initialMenuItems } from "@/lib/data";
+import { useToast } from "@/hooks/use-toast";
 
 interface CanteenContextType {
   menuItems: MenuItem[];
@@ -20,7 +22,7 @@ interface CanteenContextType {
   addMenuItem: (item: Omit<MenuItem, "id">) => void;
   updateMenuItem: (item: MenuItem) => void;
   deleteMenuItem: (itemId: number) => void;
-  completeOrder: (orderId: string) => void;
+  updateOrderStatus: (orderId: string, status: OrderStatus) => void;
   login: (role: UserRole) => void;
   logout: () => void;
 }
@@ -30,6 +32,7 @@ const CanteenContext = createContext<CanteenContextType | undefined>(undefined);
 const isClient = typeof window !== "undefined";
 
 export const CanteenProvider = ({ children }: { children: ReactNode }) => {
+  const { toast } = useToast();
   const [menuItems, setMenuItems] = useState<MenuItem[]>(() => {
     if (!isClient) return initialMenuItems;
     const savedMenu = localStorage.getItem("menuItems");
@@ -84,7 +87,11 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
   const addToCart = (itemToAdd: MenuItem) => {
     setCart((prevCart) => {
       if (prevCart.length > 0 && prevCart[0].canteen !== itemToAdd.canteen) {
-        // Cannot add items from different canteens
+        toast({
+          variant: "destructive",
+          title: "Cannot mix canteens",
+          description: "You can only order from one canteen at a time. Please clear your cart first.",
+        });
         return prevCart;
       }
       const existingItem = prevCart.find((item) => item.id === itemToAdd.id);
@@ -147,12 +154,18 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
     setMenuItems((prev) => prev.filter((item) => item.id !== itemId));
   };
 
-  const completeOrder = (orderId: string) => {
+  const updateOrderStatus = (orderId: string, status: OrderStatus) => {
     setOrders((prev) =>
       prev.map((order) =>
-        order.id === orderId ? { ...order, status: "completed" } : order
+        order.id === orderId ? { ...order, status } : order
       )
     );
+    if(status === 'completed') {
+      toast({
+        title: "Order Completed!",
+        description: `Order #${orderId.slice(-6)} is now complete.`,
+      })
+    }
   };
   
   const login = (role: UserRole) => {
@@ -187,7 +200,7 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
         addMenuItem,
         updateMenuItem,
         deleteMenuItem,
-        completeOrder,
+        updateOrderStatus,
         login,
         logout
       }}

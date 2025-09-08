@@ -1,7 +1,8 @@
+
 "use client";
 
 import Link from "next/link";
-import { Coffee, ShoppingCart, LogOut } from "lucide-react";
+import { Coffee, ShoppingCart, LogOut, Package } from "lucide-react";
 import { Button } from "./ui/button";
 import { useCanteen } from "@/providers/CanteenProvider";
 import { CartSheet } from "./CartSheet";
@@ -15,7 +16,7 @@ export function AppHeader() {
   
   const handleLogout = () => {
     logout();
-    router.push('/login');
+    router.push('/');
   }
 
   return (
@@ -28,7 +29,17 @@ export function AppHeader() {
               Canteen Connect
             </span>
           </Link>
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2">
+             <Button
+              variant="ghost"
+              size="icon"
+              asChild
+            >
+              <Link href="/orders">
+                <Package className="h-5 w-5" />
+                <span className="sr-only">Your Orders</span>
+              </Link>
+            </Button>
             <Button
               variant="ghost"
               size="icon"

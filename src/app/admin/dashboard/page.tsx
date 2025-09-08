@@ -1,3 +1,4 @@
+
 "use client";
 
 import {
@@ -33,7 +34,7 @@ export default function AdminDashboardPage() {
 
   const handleLogout = () => {
     logout();
-    router.push("/admin/login");
+    router.push("/");
   };
 
   const getTabs = () => {
