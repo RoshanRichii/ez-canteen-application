@@ -9,7 +9,7 @@ export default function Home() {
     <main className="relative flex flex-1 flex-col items-center justify-center p-8 overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full -z-10">
         <Image
-          src="https://picsum.photos/seed/indian-food/1920/1080"
+          src="https://images.unsplash.com/photo-1626779402283-a794b834997e?q=80&w=2832&auto=format&fit=crop"
           alt="A background with various Indian food dishes"
           fill
           className="object-cover"
