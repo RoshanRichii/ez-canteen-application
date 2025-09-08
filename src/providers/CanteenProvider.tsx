@@ -9,7 +9,7 @@ interface CanteenContextType {
   menuItems: MenuItem[];
   cart: CartItem[];
   orders: Order[];
-  adminRole: UserRole | null;
+  adminRole: UserRole | null | undefined;
   addToCart: (item: MenuItem) => void;
   removeFromCart: (itemId: number) => void;
   updateQuantity: (itemId: number, quantity: number) => void;
@@ -53,10 +53,11 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
       : [];
   });
 
-  const [adminRole, setAdminRole] = useState<UserRole | null>(() => {
-    if (!isClient) return null;
-    return localStorage.getItem("userRole") as UserRole | null;
-  });
+  const [adminRole, setAdminRole] = useState<UserRole | null | undefined>(undefined);
+
+  useEffect(() => {
+    setAdminRole(localStorage.getItem("userRole") as UserRole | null);
+  }, []);
 
   useEffect(() => {
     if (isClient) localStorage.setItem("menuItems", JSON.stringify(menuItems));
@@ -74,7 +75,7 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
     if (isClient) {
       if(adminRole) {
         localStorage.setItem("userRole", adminRole);
-      } else {
+      } else if (adminRole === null) {
         localStorage.removeItem("userRole");
       }
     }

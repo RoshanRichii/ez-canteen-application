@@ -14,15 +14,20 @@ import { Button } from "@/components/ui/button";
 import { LayoutDashboard, LogOut } from "lucide-react";
 import { useCanteen } from "@/providers/CanteenProvider";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function AdminDashboardPage() {
   const { adminRole, logout } = useCanteen();
   const router = useRouter();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (adminRole === 'user' || !adminRole) {
-      router.push('/admin/login');
+    if (adminRole !== undefined) {
+      setIsLoading(false);
+      if (adminRole === 'user' || !adminRole) {
+        router.push('/admin/login');
+      }
     }
   }, [adminRole, router]);
 
@@ -48,6 +53,18 @@ export default function AdminDashboardPage() {
       return 'orders';
     }
     return 'orders';
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center">
+        <div className="space-y-4 w-full max-w-4xl p-4">
+          <Skeleton className="h-16 w-1/3" />
+          <Skeleton className="h-10 w-full" />
+          <Skeleton className="h-64 w-full" />
+        </div>
+      </div>
+    );
   }
 
   if (adminRole === 'user' || !adminRole) {
