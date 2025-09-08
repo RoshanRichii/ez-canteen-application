@@ -25,7 +25,7 @@ export const menuItems: MenuItem[] = [
     description:
       "Grilled chicken, mixed greens, and ranch dressing in a warm tortilla.",
     price: 6.5,
-    image: "https://images.unsplash.com/photo-1528735602780-2552042fa3a8?q=80&w=2940&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1607599643202-6a02766f6de1?q=80&w=2787&auto=format&fit=crop",
     canteen: "north",
   },
   {
@@ -34,7 +34,7 @@ export const menuItems: MenuItem[] = [
     description:
       "A delicious pizza topped with bell peppers, onions, olives, and mushrooms.",
     price: 8.99,
-    image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=2940&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=2828&auto=format&fit=crop",
     canteen: "north",
   },
   {
@@ -42,7 +42,7 @@ export const menuItems: MenuItem[] = [
     name: "French Fries",
     description: "Crispy golden french fries, lightly salted.",
     price: 2.99,
-    image: "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?q=80&w=2940&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1576107232684-897f39c8b8d6?q=80&w=2835&auto=format&fit=crop",
     canteen: "north",
   },
 
@@ -61,7 +61,7 @@ export const menuItems: MenuItem[] = [
     name: "Fruit Smoothie",
     description: "A refreshing blend of strawberries, bananas, and yogurt.",
     price: 4.5,
-    image: "https://images.unsplash.com/photo-1502741224143-90386d7f8c82?q=80&w=2940&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1610970881699-44a5c8a0f493?q=80&w=2787&auto=format&fit=crop",
     canteen: "south",
   },
   {
