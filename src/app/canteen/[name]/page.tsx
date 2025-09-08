@@ -14,16 +14,14 @@ import Image from "next/image";
 import type { MenuItem } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useParams } from 'next/navigation';
 
-export default function CanteenMenuPage({
-  params,
-}: {
-  params: { name: string };
-}) {
+export default function CanteenMenuPage() {
+  const params = useParams();
   const { menuItems, addToCart, cart } = useCanteen();
   const { toast } = useToast();
 
-  const canteenName = params.name as "north" | "south";
+  const canteenName = (Array.isArray(params.name) ? params.name[0] : params.name) as "north" | "south";
   const canteenMenu = menuItems.filter((item) => item.canteen === canteenName);
 
   if (!["north", "south"].includes(canteenName)) {
