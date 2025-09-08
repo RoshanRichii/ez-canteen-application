@@ -16,7 +16,7 @@ export const menuItems: MenuItem[] = [
     description:
       "A juicy beef patty with fresh lettuce, tomato, and our special sauce.",
     price: 5.99,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/classic-burger/600/400",
     canteen: "north",
   },
   {
@@ -25,7 +25,7 @@ export const menuItems: MenuItem[] = [
     description:
       "Grilled chicken, mixed greens, and ranch dressing in a warm tortilla.",
     price: 6.5,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/chicken-wrap/600/400",
     canteen: "north",
   },
   {
@@ -34,7 +34,7 @@ export const menuItems: MenuItem[] = [
     description:
       "A delicious pizza topped with bell peppers, onions, olives, and mushrooms.",
     price: 8.99,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/veggie-pizza/600/400",
     canteen: "north",
   },
   {
@@ -42,7 +42,7 @@ export const menuItems: MenuItem[] = [
     name: "French Fries",
     description: "Crispy golden french fries, lightly salted.",
     price: 2.99,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/french-fries/600/400",
     canteen: "north",
   },
 
@@ -53,7 +53,7 @@ export const menuItems: MenuItem[] = [
     description:
       "Stir-fried noodles with vegetables and a spicy szechuan sauce.",
     price: 7.5,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/spicy-noodles/600/400",
     canteen: "south",
   },
   {
@@ -61,7 +61,7 @@ export const menuItems: MenuItem[] = [
     name: "Fruit Smoothie",
     description: "A refreshing blend of strawberries, bananas, and yogurt.",
     price: 4.5,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/fruit-smoothie/600/400",
     canteen: "south",
   },
   {
@@ -70,7 +70,7 @@ export const menuItems: MenuItem[] = [
     description:
       "Smashed avocado on toasted sourdough, topped with chili flakes.",
     price: 5.0,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/avocado-toast/600/400",
     canteen: "south",
   },
   {
@@ -78,7 +78,7 @@ export const menuItems: MenuItem[] = [
     name: "Iced Coffee",
     description: "Chilled coffee served over ice, with a splash of milk.",
     price: 3.5,
-    image: "https://picsum.photos/600/400",
+    image: "https://picsum.photos/seed/iced-coffee/600/400",
     canteen: "south",
   },
 ];
