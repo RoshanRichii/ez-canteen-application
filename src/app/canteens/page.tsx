@@ -22,15 +22,15 @@ export default function CanteensPage() {
             name="North Canteen"
             description="Home of classic comfort food and quick bites."
             href="/canteen/north"
-            imageUrl="https://picsum.photos/800/600"
+            imageUrl="https://picsum.photos/seed/north-canteen/800/600"
             imageHint="burger fries"
           />
           <CanteenCard
             name="South Canteen"
             description="Explore exotic flavors and healthy options."
             href="/canteen/south"
-            imageUrl="https://picsum.photos/800/601"
-            imageHint="noodles salad"
+            imageUrl="https://picsum.photos/seed/south-canteen/800/600"
+            imageHint="curry rice"
           />
         </div>
       </main>
