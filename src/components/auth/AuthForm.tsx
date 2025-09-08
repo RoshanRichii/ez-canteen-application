@@ -54,7 +54,7 @@ export function AuthForm({ type }: AuthFormProps) {
       case "login":
         return "Enter your credentials to access your account.";
       case "signup":
-        return "Join Canteen Connect today.";
+        return "Join EZCanteen today.";
       case "admin-login":
         return "Please login to manage the canteens.";
     }

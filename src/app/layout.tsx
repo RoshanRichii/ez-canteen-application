@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { CanteenProvider } from "@/providers/CanteenProvider";
 
 export const metadata: Metadata = {
-  title: "Canteen Connect",
+  title: "EZCanteen",
   description: "Order food from your campus canteens easily.",
 };
 

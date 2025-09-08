@@ -26,7 +26,7 @@ export function AppHeader() {
           <Link href="/canteens" className="flex items-center gap-2">
             <Coffee className="h-7 w-7 text-primary" />
             <span className="text-xl font-bold font-headline">
-              Canteen Connect
+              EZCanteen
             </span>
           </Link>
           <div className="flex items-center gap-2">

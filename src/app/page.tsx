@@ -8,7 +8,7 @@ export default function Home() {
       <div className="flex flex-col items-center text-center max-w-2xl">
         <Coffee className="w-20 h-20 text-primary mb-6" />
         <h1 className="text-5xl md:text-7xl font-bold font-headline text-foreground mb-4">
-          Canteen Connect
+          EZCanteen
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground mb-10">
           Your campus food, simplified. Order from North and South canteens with
