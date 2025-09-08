@@ -19,7 +19,7 @@ interface CanteenContextType {
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
-  addMenuItem: (item: Omit<MenuItem, "id">) => void;
+  addMenuItem: (item: Omit<MenuItem, "id" | 'image'>) => void;
   updateMenuItem: (item: MenuItem) => void;
   deleteMenuItem: (itemId: number) => void;
   updateOrderStatus: (orderId: string, status: OrderStatus) => void;
@@ -35,66 +35,66 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [adminRole, setAdminRole] = useState<UserRole | null | undefined>(undefined);
+  const [isInitialLoad, setIsInitialLoad] = useState(true);
 
    useEffect(() => {
-    const savedMenu = localStorage.getItem("menuItems");
-    if (savedMenu) {
-       try {
+    
+    try {
+      const savedMenu = localStorage.getItem("menuItems");
+      if (savedMenu) {
         const parsedMenu = JSON.parse(savedMenu);
-        if (Array.isArray(parsedMenu) && parsedMenu.length > 0) {
+        if (Array.isArray(parsedMenu)) {
           setMenuItems(parsedMenu);
         } else {
            setMenuItems(initialMenuItems);
         }
-      } catch (e) {
+      } else {
         setMenuItems(initialMenuItems);
       }
-    } else {
-      setMenuItems(initialMenuItems);
-    }
 
-
-    const savedCart = localStorage.getItem("cart");
-    if (savedCart) {
-       try {
+      const savedCart = localStorage.getItem("cart");
+      if (savedCart) {
         setCart(JSON.parse(savedCart));
-      } catch (e) {
-        setCart([]);
       }
-    }
 
-    const savedOrders = localStorage.getItem("orders");
-     if (savedOrders) {
-        try {
-          setOrders(JSON.parse(savedOrders).map((o: Order) => ({
-            ...o,
-            date: new Date(o.date),
-          })));
-        } catch(e) {
-          setOrders([]);
-        }
-     }
+      const savedOrders = localStorage.getItem("orders");
+      if (savedOrders) {
+        setOrders(JSON.parse(savedOrders).map((o: Order) => ({
+          ...o,
+          date: new Date(o.date),
+        })));
+      }
+      
+      setAdminRole(localStorage.getItem("userRole") as UserRole | null);
+    } catch (e) {
+      console.error("Failed to load from local storage", e);
+      setMenuItems(initialMenuItems);
+      setCart([]);
+      setOrders([]);
+      setAdminRole(null);
+    } finally {
+      setIsInitialLoad(false);
+    }
     
-    setAdminRole(localStorage.getItem("userRole") as UserRole | null);
   }, []);
 
   useEffect(() => {
-    if (adminRole !== undefined) {
+    if (!isInitialLoad) {
       localStorage.setItem("menuItems", JSON.stringify(menuItems));
     }
-  }, [menuItems, adminRole]);
+  }, [menuItems, isInitialLoad]);
 
   useEffect(() => {
-     if (adminRole !== undefined) {
+     if (!isInitialLoad) {
       localStorage.setItem("cart", JSON.stringify(cart));
     }
-  }, [cart, adminRole]);
+  }, [cart, isInitialLoad]);
 
   useEffect(() => {
-     if (adminRole !== undefined) {
+     if (!isInitialLoad) {
       localStorage.setItem("orders", JSON.stringify(orders));
     }
-  }, [orders, adminRole]);
+  }, [orders, isInitialLoad]);
   
   useEffect(() => {
     if (adminRole !== undefined) {
@@ -161,8 +161,12 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
 
   const clearCart = () => setCart([]);
 
-  const addMenuItem = (item: Omit<MenuItem, "id">) => {
-    const newItem = { ...item, id: new Date().getTime() };
+  const addMenuItem = (item: Omit<MenuItem, "id" | 'image'>) => {
+    const newItem: MenuItem = { 
+      ...item, 
+      id: new Date().getTime(),
+      image: `https://picsum.photos/seed/${item.name.replace(/\s/g, '-')}/600/400`
+    };
     setMenuItems((prev) => [...prev, newItem]);
   };
 
