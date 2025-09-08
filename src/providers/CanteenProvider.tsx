@@ -38,23 +38,41 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
 
    useEffect(() => {
     const savedMenu = localStorage.getItem("menuItems");
-    if (savedMenu && savedMenu !== "[]") {
-      setMenuItems(JSON.parse(savedMenu));
+    if (savedMenu) {
+       try {
+        const parsedMenu = JSON.parse(savedMenu);
+        if (Array.isArray(parsedMenu) && parsedMenu.length > 0) {
+          setMenuItems(parsedMenu);
+        } else {
+           setMenuItems(initialMenuItems);
+        }
+      } catch (e) {
+        setMenuItems(initialMenuItems);
+      }
     } else {
       setMenuItems(initialMenuItems);
     }
 
+
     const savedCart = localStorage.getItem("cart");
     if (savedCart) {
-      setCart(JSON.parse(savedCart));
+       try {
+        setCart(JSON.parse(savedCart));
+      } catch (e) {
+        setCart([]);
+      }
     }
 
     const savedOrders = localStorage.getItem("orders");
      if (savedOrders) {
-        setOrders(JSON.parse(savedOrders).map((o: Order) => ({
-          ...o,
-          date: new Date(o.date),
-        })));
+        try {
+          setOrders(JSON.parse(savedOrders).map((o: Order) => ({
+            ...o,
+            date: new Date(o.date),
+          })));
+        } catch(e) {
+          setOrders([]);
+        }
      }
     
     setAdminRole(localStorage.getItem("userRole") as UserRole | null);
