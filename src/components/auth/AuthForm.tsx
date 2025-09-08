@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -23,6 +24,7 @@ import {
 } from "@/components/ui/select";
 import type { AdminRole } from "@/lib/data";
 import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 type AuthFormProps = {
   type: "login" | "signup" | "admin-login";
@@ -31,7 +33,10 @@ type AuthFormProps = {
 export function AuthForm({ type }: AuthFormProps) {
   const router = useRouter();
   const { login } = useCanteen();
+  const { toast } = useToast();
   const [adminRole, setAdminRole] = useState<AdminRole | "">("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const getTitle = () => {
     switch (type) {
@@ -69,8 +74,31 @@ export function AuthForm({ type }: AuthFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (type === "admin-login") {
-      if (adminRole) {
-        login(adminRole as AdminRole);
+      if (adminRole === "north") {
+        if (email === "north123" && password === "north123") {
+          login("north");
+          router.push("/admin/dashboard");
+        } else {
+          toast({
+            variant: "destructive",
+            title: "Invalid Credentials",
+            description: "Please check the username and password.",
+          });
+        }
+      } else if (adminRole === "south") {
+        if (email === "south123" && password === "south123") {
+          login("south");
+          router.push("/admin/dashboard");
+        } else {
+          toast({
+            variant: "destructive",
+            title: "Invalid Credentials",
+            description: "Please check the username and password.",
+          });
+        }
+      } else if (adminRole === "ultimate") {
+        // For ultimate admin, we can allow login without specific credentials for now
+        login("ultimate");
         router.push("/admin/dashboard");
       }
     } else {
@@ -103,10 +131,12 @@ export function AuthForm({ type }: AuthFormProps) {
             <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input
               id="email"
-              type="email"
-              placeholder="email@example.com"
+              type={type === 'admin-login' ? 'text' : 'email'}
+              placeholder={type === 'admin-login' ? 'Username' : 'email@example.com'}
               className="pl-10"
               required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div className="relative">
@@ -117,6 +147,8 @@ export function AuthForm({ type }: AuthFormProps) {
               placeholder="Password"
               className="pl-10"
               required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
           {type === "admin-login" && (
@@ -160,3 +192,5 @@ export function AuthForm({ type }: AuthFormProps) {
     </Card>
   );
 }
+
+    
