@@ -22,7 +22,7 @@ export default function Home() {
         <h1 className="text-5xl md:text-7xl font-bold font-headline mb-4">
           EZCanteen
         </h1>
-        <p className="text-lg md:text-xl text-white/80 mb-10">
+        <p className="text-xl md:text-2xl font-semibold text-white/80 mb-10">
           Your campus food, simplified. Order from North and South canteens with
           a single tap.
         </p>
