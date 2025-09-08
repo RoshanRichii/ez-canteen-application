@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -125,7 +126,7 @@ function MenuTable({
           {items.map((item) => (
             <TableRow key={item.id}>
               <TableCell className="font-medium">{item.name}</TableCell>
-              <TableCell>${item.price.toFixed(2)}</TableCell>
+              <TableCell>₹{item.price.toFixed(2)}</TableCell>
               <TableCell className="hidden md:table-cell max-w-xs truncate">
                 {item.description}
               </TableCell>

@@ -84,7 +84,7 @@ export default function OrdersPage() {
                           </span>
                         </div>
                         <div className="flex items-center gap-4 pr-4">
-                          <span className="font-mono text-lg">${order.total.toFixed(2)}</span>
+                          <span className="font-mono text-lg">₹{order.total.toFixed(2)}</span>
                           <Badge variant={getStatusVariant(order.status)}>
                             {getStatusText(order.status)}
                           </Badge>
@@ -105,7 +105,7 @@ export default function OrdersPage() {
                               </span>
                             </span>
                             <span className="font-mono">
-                              ${(item.price * item.quantity).toFixed(2)}
+                              ₹{(item.price * item.quantity).toFixed(2)}
                             </span>
                           </li>
                         ))}

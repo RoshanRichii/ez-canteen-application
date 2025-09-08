@@ -110,7 +110,7 @@ export function OrderViewer() {
                         <div className="flex flex-col text-left">
                            <span className="font-semibold">
                             Order #{order.id.slice(-6)} -{" "}
-                            <span className="font-mono">${order.total.toFixed(2)}</span>
+                            <span className="font-mono">₹{order.total.toFixed(2)}</span>
                            </span>
                            <span className="text-sm text-muted-foreground">
                             {order.date.toLocaleTimeString()}
@@ -129,7 +129,7 @@ export function OrderViewer() {
                                 &times; {item.quantity}
                               </span>
                             </span>
-                            <span className="font-mono">${(item.price * item.quantity).toFixed(2)}</span>
+                            <span className="font-mono">₹{(item.price * item.quantity).toFixed(2)}</span>
                           </li>
                         ))}
                       </ul>
@@ -169,7 +169,7 @@ export function OrderViewer() {
                      <div className="flex flex-col">
                        <span className="font-semibold">
                         Order #{order.id.slice(-6)} -{" "}
-                        <span className="font-mono">${order.total.toFixed(2)}</span>
+                        <span className="font-mono">₹{order.total.toFixed(2)}</span>
                        </span>
                        <span className="text-sm text-muted-foreground">
                         {order.date.toLocaleTimeString()}

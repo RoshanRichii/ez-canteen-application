@@ -104,7 +104,7 @@ export default function CanteenMenuPage() {
             ))}
           </div>
         ) : canteenMenu.length > 0 ? (
-          <div className="grid grid-cols-1 smबिनgrid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {canteenMenu.map((item) => (
               <Card key={String(item.id)} className={cn("flex flex-col", isOtherCanteenInCart && "opacity-50 pointer-events-none")}>
                 <CardHeader className="p-0">
@@ -126,7 +126,7 @@ export default function CanteenMenuPage() {
                 </CardContent>
                 <CardFooter className="p-4 flex justify-between items-center">
                   <span className="font-bold text-lg">
-                    ${item.price.toFixed(2)}
+                    ₹{item.price.toFixed(2)}
                   </span>
                   <Button onClick={() => handleAddToCart(item)} disabled={isOtherCanteenInCart}>
                     <PlusCircle className="mr-2 h-4 w-4" /> Add
