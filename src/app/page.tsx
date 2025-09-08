@@ -9,7 +9,7 @@ export default function Home() {
     <main className="relative flex flex-1 flex-col items-center justify-center p-8 overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full -z-10">
         <Image
-          src="https://picsum.photos/1920/1080"
+          src="https://picsum.photos/seed/foods/1920/1080"
           alt="A background with various food items"
           fill
           className="object-cover"
