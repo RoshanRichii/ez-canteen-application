@@ -1,15 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import { Coffee, ShoppingCart } from "lucide-react";
+import { Coffee, ShoppingCart, LogOut } from "lucide-react";
 import { Button } from "./ui/button";
 import { useCanteen } from "@/providers/CanteenProvider";
 import { CartSheet } from "./CartSheet";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export function AppHeader() {
-  const { cartCount } = useCanteen();
+  const { cartCount, logout } = useCanteen();
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const router = useRouter();
+  
+  const handleLogout = () => {
+    logout();
+    router.push('/login');
+  }
 
   return (
     <>
@@ -35,6 +42,14 @@ export function AppHeader() {
                 </span>
               )}
               <span className="sr-only">Open Cart</span>
+            </Button>
+             <Button
+              variant="ghost"
+              size="icon"
+              onClick={handleLogout}
+            >
+              <LogOut className="h-5 w-5" />
+              <span className="sr-only">Logout</span>
             </Button>
           </div>
         </div>

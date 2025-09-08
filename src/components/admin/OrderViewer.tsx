@@ -11,10 +11,29 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "../ui/button";
 
 export function OrderViewer() {
-  const { orders, completeOrder } = useCanteen();
+  const { orders, completeOrder, adminRole } = useCanteen();
 
-  const pendingOrders = orders.filter((o) => o.status === "pending");
-  const completedOrders = orders.filter((o) => o.status === "completed");
+  const getFilteredOrders = () => {
+    if (adminRole === 'ultimate') {
+      return orders;
+    }
+    if (adminRole === 'north' || adminRole === 'south') {
+      return orders.filter(order => order.items.every(item => item.canteen === adminRole));
+    }
+    return [];
+  }
+
+  const filteredOrders = getFilteredOrders();
+  const pendingOrders = filteredOrders.filter((o) => o.status === "pending");
+  const completedOrders = filteredOrders.filter((o) => o.status === "completed");
+  
+  if (adminRole === 'user' || !adminRole) {
+    return (
+       <div className="text-center text-muted-foreground py-10">
+        You do not have permission to view orders.
+      </div>
+    )
+  }
 
   if (orders.length === 0) {
     return (

@@ -13,8 +13,44 @@ import { OrderViewer } from "@/components/admin/OrderViewer";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard, LogOut } from "lucide-react";
+import { useCanteen } from "@/providers/CanteenProvider";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 
 export default function AdminDashboardPage() {
+  const { adminRole, logout } = useCanteen();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (adminRole === 'user' || !adminRole) {
+      router.push('/admin/login');
+    }
+  }, [adminRole, router]);
+
+  const handleLogout = () => {
+    logout();
+    router.push("/admin/login");
+  };
+
+  const getTabs = () => {
+    if (adminRole === 'ultimate') {
+      return (
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="orders">Live Orders</TabsTrigger>
+          <TabsTrigger value="menu">Menu Management</TabsTrigger>
+        </TabsList>
+      );
+    }
+    return null;
+  };
+  
+  const getDefaultTab = () => {
+     if (adminRole === 'north' || adminRole === 'south') {
+      return 'menu';
+    }
+    return 'orders';
+  }
+
   return (
     <div className="min-h-screen bg-muted/40">
       <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
@@ -22,19 +58,14 @@ export default function AdminDashboardPage() {
           <LayoutDashboard className="h-6 w-6 text-primary" />
           <h1 className="text-2xl font-bold font-headline">Admin Dashboard</h1>
         </div>
-        <Button asChild variant="outline" className="ml-auto">
-          <Link href="/">
-            <LogOut className="mr-2 h-4 w-4" />
-            Logout
-          </Link>
+        <Button variant="outline" className="ml-auto" onClick={handleLogout}>
+          <LogOut className="mr-2 h-4 w-4" />
+          Logout
         </Button>
       </header>
       <main className="p-4 sm:px-6">
-        <Tabs defaultValue="orders">
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="orders">Live Orders</TabsTrigger>
-            <TabsTrigger value="menu">Menu Management</TabsTrigger>
-          </TabsList>
+        <Tabs defaultValue={getDefaultTab()}>
+          {getTabs()}
           <TabsContent value="orders">
             <Card>
               <CardHeader>

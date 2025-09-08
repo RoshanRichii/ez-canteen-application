@@ -26,13 +26,14 @@ export function MenuItemForm({
   setIsOpen: (open: boolean) => void;
   item: MenuItem | null;
 }) {
-  const { addMenuItem, updateMenuItem } = useCanteen();
+  const { addMenuItem, updateMenuItem, adminRole } = useCanteen();
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [canteen, setCanteen] = useState<"north" | "south">("north");
 
   useEffect(() => {
+    const defaultCanteen = adminRole === 'south' ? 'south' : 'north';
     if (item) {
       setName(item.name);
       setPrice(item.price.toString());
@@ -42,9 +43,9 @@ export function MenuItemForm({
       setName("");
       setPrice("");
       setDescription("");
-      setCanteen("north");
+      setCanteen(defaultCanteen);
     }
-  }, [item, isOpen]);
+  }, [item, isOpen, adminRole]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,23 +118,25 @@ export function MenuItemForm({
                 required
               />
             </div>
-            <div className="grid grid-cols-4 items-center gap-4">
-              <Label className="text-right">Canteen</Label>
-              <RadioGroup
-                value={canteen}
-                onValueChange={(value: "north" | "south") => setCanteen(value)}
-                className="col-span-3 flex gap-4"
-              >
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="north" id="r-north" />
-                  <Label htmlFor="r-north">North</Label>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <RadioGroupItem value="south" id="r-south" />
-                  <Label htmlFor="r-south">South</Label>
-                </div>
-              </RadioGroup>
-            </div>
+             {adminRole === 'ultimate' && (
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label className="text-right">Canteen</Label>
+                <RadioGroup
+                  value={canteen}
+                  onValueChange={(value: "north" | "south") => setCanteen(value)}
+                  className="col-span-3 flex gap-4"
+                >
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="north" id="r-north" />
+                    <Label htmlFor="r-north">North</Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="south" id="r-south" />
+                    <Label htmlFor="r-south">South</Label>
+                  </div>
+                </RadioGroup>
+              </div>
+            )}
           </div>
           <DialogFooter>
             <Button type="submit">{item ? "Save Changes" : "Create Item"}</Button>

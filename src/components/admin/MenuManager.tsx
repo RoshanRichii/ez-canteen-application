@@ -23,7 +23,7 @@ import { MenuItemForm } from "./MenuItemForm";
 import type { MenuItem } from "@/lib/data";
 
 export function MenuManager() {
-  const { menuItems, deleteMenuItem } = useCanteen();
+  const { menuItems, deleteMenuItem, adminRole } = useCanteen();
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<MenuItem | null>(null);
 
@@ -40,33 +40,48 @@ export function MenuManager() {
   const northMenu = menuItems.filter((item) => item.canteen === "north");
   const southMenu = menuItems.filter((item) => item.canteen === "south");
 
+  const canManageNorth = adminRole === 'ultimate' || adminRole === 'north';
+  const canManageSouth = adminRole === 'ultimate' || adminRole === 'south';
+
+  const getDefaultTab = () => {
+    if (adminRole === 'north') return 'north';
+    if (adminRole === 'south') return 'south';
+    return 'north';
+  }
+
   return (
     <>
-      <Tabs defaultValue="north">
+      <Tabs defaultValue={getDefaultTab()}>
         <div className="flex items-center justify-between mb-4">
-          <TabsList>
-            <TabsTrigger value="north">North Canteen</TabsTrigger>
-            <TabsTrigger value="south">South Canteen</TabsTrigger>
-          </TabsList>
-          <Button onClick={handleAddNew}>
+           {adminRole === 'ultimate' && (
+            <TabsList>
+              <TabsTrigger value="north">North Canteen</TabsTrigger>
+              <TabsTrigger value="south">South Canteen</TabsTrigger>
+            </TabsList>
+          )}
+          <Button onClick={handleAddNew} className={adminRole === 'ultimate' ? '' : 'ml-auto'}>
             <PlusCircle className="mr-2 h-4 w-4" />
             Add New Item
           </Button>
         </div>
-        <TabsContent value="north">
-          <MenuTable
-            items={northMenu}
-            onEdit={handleEdit}
-            onDelete={deleteMenuItem}
-          />
-        </TabsContent>
-        <TabsContent value="south">
-          <MenuTable
-            items={southMenu}
-            onEdit={handleEdit}
-            onDelete={deleteMenuItem}
-          />
-        </TabsContent>
+        {canManageNorth && (
+          <TabsContent value="north">
+            <MenuTable
+              items={northMenu}
+              onEdit={handleEdit}
+              onDelete={deleteMenuItem}
+            />
+          </TabsContent>
+        )}
+        {canManageSouth && (
+          <TabsContent value="south">
+            <MenuTable
+              items={southMenu}
+              onEdit={handleEdit}
+              onDelete={deleteMenuItem}
+            />
+          </TabsContent>
+        )}
       </Tabs>
       <MenuItemForm
         isOpen={isFormOpen}

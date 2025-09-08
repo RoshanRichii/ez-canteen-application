@@ -13,16 +13,17 @@ import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
 import type { MenuItem } from "@/lib/data";
 import { PlusCircle } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function CanteenMenuPage({
   params,
 }: {
   params: { name: string };
 }) {
-  const { menuItems, addToCart } = useCanteen();
+  const { menuItems, addToCart, cart } = useCanteen();
   const { toast } = useToast();
 
-  const canteenName = params.name;
+  const canteenName = params.name as "north" | "south";
   const canteenMenu = menuItems.filter((item) => item.canteen === canteenName);
 
   if (!["north", "south"].includes(canteenName)) {
@@ -40,6 +41,8 @@ export default function CanteenMenuPage({
     });
   };
 
+  const isOtherCanteenInCart = cart.length > 0 && cart[0].canteen !== canteenName;
+
   const capitalizedCanteenName =
     canteenName.charAt(0).toUpperCase() + canteenName.slice(1);
 
@@ -54,11 +57,16 @@ export default function CanteenMenuPage({
           <p className="text-lg text-muted-foreground">
             Delicious meals waiting for you.
           </p>
+           {isOtherCanteenInCart && (
+            <p className="text-destructive mt-2">
+              You have items from another canteen in your cart. You can only order from one canteen at a time.
+            </p>
+          )}
         </div>
         {canteenMenu.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {canteenMenu.map((item) => (
-              <Card key={item.id} className="flex flex-col">
+              <Card key={item.id} className={cn("flex flex-col", isOtherCanteenInCart && "opacity-50 pointer-events-none")}>
                 <CardHeader className="p-0">
                   <div className="relative h-48 w-full">
                     <Image
@@ -80,7 +88,7 @@ export default function CanteenMenuPage({
                   <span className="font-bold text-lg">
                     ${item.price.toFixed(2)}
                   </span>
-                  <Button onClick={() => handleAddToCart(item)}>
+                  <Button onClick={() => handleAddToCart(item)} disabled={isOtherCanteenInCart}>
                     <PlusCircle className="mr-2 h-4 w-4" /> Add
                   </Button>
                 </CardFooter>

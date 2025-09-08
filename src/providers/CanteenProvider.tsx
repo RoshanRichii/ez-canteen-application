@@ -2,13 +2,14 @@
 
 import type { ReactNode } from "react";
 import React, { createContext, useContext, useState, useEffect } from "react";
-import type { MenuItem, CartItem, Order } from "@/lib/data";
+import type { MenuItem, CartItem, Order, UserRole, AdminRole } from "@/lib/data";
 import { menuItems as initialMenuItems } from "@/lib/data";
 
 interface CanteenContextType {
   menuItems: MenuItem[];
   cart: CartItem[];
   orders: Order[];
+  adminRole: UserRole | null;
   addToCart: (item: MenuItem) => void;
   removeFromCart: (itemId: number) => void;
   updateQuantity: (itemId: number, quantity: number) => void;
@@ -20,6 +21,8 @@ interface CanteenContextType {
   updateMenuItem: (item: MenuItem) => void;
   deleteMenuItem: (itemId: number) => void;
   completeOrder: (orderId: string) => void;
+  login: (role: UserRole) => void;
+  logout: () => void;
 }
 
 const CanteenContext = createContext<CanteenContextType | undefined>(undefined);
@@ -50,6 +53,11 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
       : [];
   });
 
+  const [adminRole, setAdminRole] = useState<UserRole | null>(() => {
+    if (!isClient) return null;
+    return localStorage.getItem("userRole") as UserRole | null;
+  });
+
   useEffect(() => {
     if (isClient) localStorage.setItem("menuItems", JSON.stringify(menuItems));
   }, [menuItems]);
@@ -61,9 +69,23 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (isClient) localStorage.setItem("orders", JSON.stringify(orders));
   }, [orders]);
+  
+  useEffect(() => {
+    if (isClient) {
+      if(adminRole) {
+        localStorage.setItem("userRole", adminRole);
+      } else {
+        localStorage.removeItem("userRole");
+      }
+    }
+  }, [adminRole]);
 
   const addToCart = (itemToAdd: MenuItem) => {
     setCart((prevCart) => {
+      if (prevCart.length > 0 && prevCart[0].canteen !== itemToAdd.canteen) {
+        // Cannot add items from different canteens
+        return prevCart;
+      }
       const existingItem = prevCart.find((item) => item.id === itemToAdd.id);
       if (existingItem) {
         return prevCart.map((item) =>
@@ -128,6 +150,15 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
       )
     );
   };
+  
+  const login = (role: UserRole) => {
+    setAdminRole(role);
+  };
+
+  const logout = () => {
+    setAdminRole(null);
+    setCart([]);
+  };
 
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
   const cartTotal = cart.reduce(
@@ -141,6 +172,7 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
         menuItems,
         cart,
         orders,
+        adminRole,
         addToCart,
         removeFromCart,
         updateQuantity,
@@ -152,6 +184,8 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
         updateMenuItem,
         deleteMenuItem,
         completeOrder,
+        login,
+        logout
       }}
     >
       {children}

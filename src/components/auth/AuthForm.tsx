@@ -10,9 +10,19 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { Lock, Mail, User } from "lucide-react";
+import { Lock, Mail, User, Shield } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import { useCanteen } from "@/providers/CanteenProvider";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import type { AdminRole } from "@/lib/data";
+import { useState } from "react";
 
 type AuthFormProps = {
   type: "login" | "signup" | "admin-login";
@@ -20,6 +30,8 @@ type AuthFormProps = {
 
 export function AuthForm({ type }: AuthFormProps) {
   const router = useRouter();
+  const { login } = useCanteen();
+  const [adminRole, setAdminRole] = useState<AdminRole | "">("");
 
   const getTitle = () => {
     switch (type) {
@@ -57,8 +69,12 @@ export function AuthForm({ type }: AuthFormProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (type === "admin-login") {
-      router.push("/admin/dashboard");
+      if (adminRole) {
+        login(adminRole as AdminRole);
+        router.push("/admin/dashboard");
+      }
     } else {
+      login("user");
       router.push("/canteens");
     }
   };
@@ -103,9 +119,24 @@ export function AuthForm({ type }: AuthFormProps) {
               required
             />
           </div>
+          {type === "admin-login" && (
+            <div className="relative">
+               <Shield className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+              <Select onValueChange={(value) => setAdminRole(value as AdminRole)} value={adminRole} required>
+                <SelectTrigger className="pl-10">
+                  <SelectValue placeholder="Select Admin Role" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="north">North Canteen Admin</SelectItem>
+                  <SelectItem value="south">South Canteen Admin</SelectItem>
+                  <SelectItem value="ultimate">Ultimate Admin</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          )}
         </CardContent>
         <CardFooter className="flex flex-col gap-4">
-          <Button type="submit" className="w-full" size="lg">
+          <Button type="submit" className="w-full" size="lg" disabled={type === 'admin-login' && !adminRole}>
             {getButtonText()}
           </Button>
           {type === "login" && (

@@ -93,3 +93,6 @@ export interface Order {
   date: Date;
   status: "pending" | "completed";
 }
+
+export type AdminRole = 'north' | 'south' | 'ultimate';
+export type UserRole = 'user' | AdminRole;
