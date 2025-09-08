@@ -1,0 +1,168 @@
+"use client";
+
+import type { ReactNode } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
+import type { MenuItem, CartItem, Order } from "@/lib/data";
+import { menuItems as initialMenuItems } from "@/lib/data";
+
+interface CanteenContextType {
+  menuItems: MenuItem[];
+  cart: CartItem[];
+  orders: Order[];
+  addToCart: (item: MenuItem) => void;
+  removeFromCart: (itemId: number) => void;
+  updateQuantity: (itemId: number, quantity: number) => void;
+  placeOrder: () => void;
+  clearCart: () => void;
+  cartCount: number;
+  cartTotal: number;
+  addMenuItem: (item: Omit<MenuItem, "id">) => void;
+  updateMenuItem: (item: MenuItem) => void;
+  deleteMenuItem: (itemId: number) => void;
+  completeOrder: (orderId: string) => void;
+}
+
+const CanteenContext = createContext<CanteenContextType | undefined>(undefined);
+
+const isClient = typeof window !== "undefined";
+
+export const CanteenProvider = ({ children }: { children: ReactNode }) => {
+  const [menuItems, setMenuItems] = useState<MenuItem[]>(() => {
+    if (!isClient) return initialMenuItems;
+    const savedMenu = localStorage.getItem("menuItems");
+    return savedMenu ? JSON.parse(savedMenu) : initialMenuItems;
+  });
+
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    if (!isClient) return [];
+    const savedCart = localStorage.getItem("cart");
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  const [orders, setOrders] = useState<Order[]>(() => {
+    if (!isClient) return [];
+    const savedOrders = localStorage.getItem("orders");
+    return savedOrders
+      ? JSON.parse(savedOrders).map((o: Order) => ({
+          ...o,
+          date: new Date(o.date),
+        }))
+      : [];
+  });
+
+  useEffect(() => {
+    if (isClient) localStorage.setItem("menuItems", JSON.stringify(menuItems));
+  }, [menuItems]);
+
+  useEffect(() => {
+    if (isClient) localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
+
+  useEffect(() => {
+    if (isClient) localStorage.setItem("orders", JSON.stringify(orders));
+  }, [orders]);
+
+  const addToCart = (itemToAdd: MenuItem) => {
+    setCart((prevCart) => {
+      const existingItem = prevCart.find((item) => item.id === itemToAdd.id);
+      if (existingItem) {
+        return prevCart.map((item) =>
+          item.id === itemToAdd.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+      return [...prevCart, { ...itemToAdd, quantity: 1 }];
+    });
+  };
+
+  const removeFromCart = (itemId: number) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== itemId));
+  };
+
+  const updateQuantity = (itemId: number, quantity: number) => {
+    setCart((prevCart) => {
+      if (quantity <= 0) {
+        return prevCart.filter((item) => item.id !== itemId);
+      }
+      return prevCart.map((item) =>
+        item.id === itemId ? { ...item, quantity } : item
+      );
+    });
+  };
+
+  const placeOrder = () => {
+    if (cart.length === 0) return;
+    const newOrder: Order = {
+      id: new Date().getTime().toString(),
+      items: cart,
+      total: cartTotal,
+      date: new Date(),
+      status: "pending",
+    };
+    setOrders((prevOrders) => [newOrder, ...prevOrders]);
+    setCart([]);
+  };
+
+  const clearCart = () => setCart([]);
+
+  const addMenuItem = (item: Omit<MenuItem, "id">) => {
+    const newItem = { ...item, id: new Date().getTime() };
+    setMenuItems((prev) => [...prev, newItem]);
+  };
+
+  const updateMenuItem = (updatedItem: MenuItem) => {
+    setMenuItems((prev) =>
+      prev.map((item) => (item.id === updatedItem.id ? updatedItem : item))
+    );
+  };
+
+  const deleteMenuItem = (itemId: number) => {
+    setMenuItems((prev) => prev.filter((item) => item.id !== itemId));
+  };
+
+  const completeOrder = (orderId: string) => {
+    setOrders((prev) =>
+      prev.map((order) =>
+        order.id === orderId ? { ...order, status: "completed" } : order
+      )
+    );
+  };
+
+  const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
+  const cartTotal = cart.reduce(
+    (total, item) => total + item.price * item.quantity,
+    0
+  );
+
+  return (
+    <CanteenContext.Provider
+      value={{
+        menuItems,
+        cart,
+        orders,
+        addToCart,
+        removeFromCart,
+        updateQuantity,
+        placeOrder,
+        clearCart,
+        cartCount,
+        cartTotal,
+        addMenuItem,
+        updateMenuItem,
+        deleteMenuItem,
+        completeOrder,
+      }}
+    >
+      {children}
+    </CanteenContext.Provider>
+  );
+};
+
+export const useCanteen = () => {
+  const context = useContext(CanteenContext);
+  if (context === undefined) {
+    throw new Error("useCanteen must be used within a CanteenProvider");
+  }
+  return context;
+};

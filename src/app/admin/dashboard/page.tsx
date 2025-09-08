@@ -1,0 +1,68 @@
+"use client";
+
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { MenuManager } from "@/components/admin/MenuManager";
+import { OrderViewer } from "@/components/admin/OrderViewer";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { LayoutDashboard, LogOut } from "lucide-react";
+
+export default function AdminDashboardPage() {
+  return (
+    <div className="min-h-screen bg-muted/40">
+      <header className="sticky top-0 z-30 flex h-16 items-center gap-4 border-b bg-background px-4 sm:px-6">
+        <div className="flex items-center gap-2">
+          <LayoutDashboard className="h-6 w-6 text-primary" />
+          <h1 className="text-2xl font-bold font-headline">Admin Dashboard</h1>
+        </div>
+        <Button asChild variant="outline" className="ml-auto">
+          <Link href="/">
+            <LogOut className="mr-2 h-4 w-4" />
+            Logout
+          </Link>
+        </Button>
+      </header>
+      <main className="p-4 sm:px-6">
+        <Tabs defaultValue="orders">
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="orders">Live Orders</TabsTrigger>
+            <TabsTrigger value="menu">Menu Management</TabsTrigger>
+          </TabsList>
+          <TabsContent value="orders">
+            <Card>
+              <CardHeader>
+                <CardTitle>Live Orders</CardTitle>
+                <CardDescription>
+                  View and manage incoming user orders.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <OrderViewer />
+              </CardContent>
+            </Card>
+          </TabsContent>
+          <TabsContent value="menu">
+            <Card>
+              <CardHeader>
+                <CardTitle>Menu Management</CardTitle>
+                <CardDescription>
+                  Add, edit, or remove items from the canteen menus.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <MenuManager />
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </main>
+    </div>
+  );
+}
