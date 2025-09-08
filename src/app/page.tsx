@@ -27,13 +27,13 @@ export default function Home() {
           a single tap.
         </p>
         <div className="flex flex-col sm:flex-row items-center gap-4">
-          <Button asChild size="lg" className="w-48">
+          <Button asChild size="lg" className="w-48 transition-transform duration-200 hover:scale-110">
             <Link href="/login">User Login</Link>
           </Button>
-          <Button asChild size="lg" variant="secondary" className="w-48">
+          <Button asChild size="lg" variant="secondary" className="w-48 transition-transform duration-200 hover:scale-110">
             <Link href="/signup">Sign Up</Link>
           </Button>
-          <Button asChild size="lg" variant="outline" className="w-48 bg-transparent hover:bg-white/10 text-white">
+          <Button asChild size="lg" variant="outline" className="w-48 bg-transparent hover:bg-white/10 text-white transition-transform duration-200 hover:scale-110">
             <Link href="/admin/login">Admin Login</Link>
           </Button>
         </div>
