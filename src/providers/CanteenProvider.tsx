@@ -31,15 +31,17 @@ const CanteenContext = createContext<CanteenContextType | undefined>(undefined);
 
 export const CanteenProvider = ({ children }: { children: ReactNode }) => {
   const { toast } = useToast();
-  const [menuItems, setMenuItems] = useState<MenuItem[]>(initialMenuItems);
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
   const [cart, setCart] = useState<CartItem[]>([]);
   const [orders, setOrders] = useState<Order[]>([]);
   const [adminRole, setAdminRole] = useState<UserRole | null | undefined>(undefined);
 
    useEffect(() => {
     const savedMenu = localStorage.getItem("menuItems");
-    if (savedMenu) {
+    if (savedMenu && savedMenu !== "[]") {
       setMenuItems(JSON.parse(savedMenu));
+    } else {
+      setMenuItems(initialMenuItems);
     }
 
     const savedCart = localStorage.getItem("cart");
