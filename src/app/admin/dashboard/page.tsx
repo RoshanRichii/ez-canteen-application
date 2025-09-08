@@ -92,7 +92,7 @@ export default function AdminDashboardPage() {
                 <CardTitle>Menu Management</CardTitle>
                 <CardDescription>
                   Add, edit, or remove items from the canteen menus.
-                </Description>
+                </CardDescription>
               </CardHeader>
               <CardContent>
                 <MenuManager />
