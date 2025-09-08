@@ -18,7 +18,7 @@ export const menuItems: MenuItem[] = [
     price: 5.99,
     canteen: "north",
     image:
-      "https://images.unsplash.com/photo-1571091718767-18b5b1457add?q=80&w=2940&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=2799&auto=format&fit=crop",
   },
   {
     id: 2,
@@ -28,7 +28,7 @@ export const menuItems: MenuItem[] = [
     price: 6.5,
     canteen: "north",
     image:
-      "https://images.unsplash.com/photo-1629503539829-57e076985a97?q=80&w=2934&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1599974558514-7263b6a4f54c?q=80&w=2787&auto=format&fit=crop",
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ export const menuItems: MenuItem[] = [
     price: 8.99,
     canteen: "north",
     image:
-      "https://images.unsplash.com/photo-1594007654729-407eedc4be65?q=80&w=2828&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2960&auto=format&fit=crop",
   },
   {
     id: 4,
@@ -47,7 +47,7 @@ export const menuItems: MenuItem[] = [
     price: 2.99,
     canteen: "north",
     image:
-      "https://images.unsplash.com/photo-1576107232684-897f39c8b8d2?q=80&w=2848&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1541592106381-b31e9677c0e5?q=80&w=2948&auto=format&fit=crop",
   },
 
   // South Canteen
