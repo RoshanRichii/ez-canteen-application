@@ -1,3 +1,4 @@
+
 "use client";
 
 import { AppHeader } from "@/components/AppHeader";
@@ -64,7 +65,7 @@ export default function CanteenMenuPage() {
         {canteenMenu.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {canteenMenu.map((item) => (
-              <Card key={item.id} className={cn("flex flex-col", isOtherCanteenInCart && "opacity-50 pointer-events-none")}>
+              <Card key={String(item.id)} className={cn("flex flex-col", isOtherCanteenInCart && "opacity-50 pointer-events-none")}>
                 <CardHeader className="p-0">
                   <div className="relative h-48 w-full">
                     <Image
@@ -102,3 +103,4 @@ export default function CanteenMenuPage() {
     </>
   );
 }
+
