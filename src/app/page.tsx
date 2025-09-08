@@ -9,11 +9,11 @@ export default function Home() {
     <main className="relative flex flex-1 flex-col items-center justify-center p-8 overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full -z-10">
         <Image
-          src="https://images.unsplash.com/photo-1626779402283-a794b834997e?q=80&w=2832&auto=format&fit=crop"
-          alt="A background with various Indian food dishes"
+          src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2881&auto=format&fit=crop"
+          alt="A vibrant spread of delicious Indian food"
           fill
           className="object-cover"
-          data-ai-hint="indian food"
+          data-ai-hint="indian food platter"
         />
         <div className="absolute top-0 left-0 w-full h-full bg-black/50"></div>
       </div>
