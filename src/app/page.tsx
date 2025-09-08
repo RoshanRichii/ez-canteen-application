@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { Coffee } from "lucide-react";
 import Link from "next/link";
@@ -7,7 +8,7 @@ export default function Home() {
     <main className="relative flex flex-1 flex-col items-center justify-center p-8 overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full -z-10">
         <video
-          autoPlay={true}
+          autoPlay
           loop
           muted
           playsInline
