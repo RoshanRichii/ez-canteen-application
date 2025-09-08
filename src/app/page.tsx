@@ -2,11 +2,21 @@
 import { Button } from "@/components/ui/button";
 import { Coffee } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 
 export default function Home() {
   return (
     <main className="relative flex flex-1 flex-col items-center justify-center p-8 overflow-hidden">
-      <div className="absolute top-0 left-0 w-full h-full -z-10 bg-background"></div>
+      <div className="absolute top-0 left-0 w-full h-full -z-20">
+        <Image
+          src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=2960&auto=format&fit=crop"
+          alt="Indian Food"
+          fill
+          className="object-cover"
+          data-ai-hint="indian food"
+        />
+        <div className="absolute inset-0 bg-black/60" />
+      </div>
       <div className="flex flex-col items-center text-center max-w-2xl">
         <Coffee className="w-20 h-20 text-primary mb-6" />
         <h1 className="text-5xl md:text-7xl font-bold font-headline mb-4">
