@@ -1,26 +1,20 @@
 
 import { Button } from "@/components/ui/button";
 import { Coffee } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function Home() {
   return (
     <main className="relative flex flex-1 flex-col items-center justify-center p-8 overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-full -z-10">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="w-full h-full object-cover"
-          poster="https://picsum.photos/1920/1080"
-        >
-          {/* 
-            You need to add your own video file to the `public` folder 
-            and name it `background-video.mp4` for it to work.
-          */}
-          <source src="/background-video.mp4" type="video/mp4" />
-        </video>
+        <Image
+          src="https://picsum.photos/1920/1080"
+          alt="A background with various food items"
+          fill
+          className="object-cover"
+          data-ai-hint="food spread"
+        />
         <div className="absolute top-0 left-0 w-full h-full bg-black/50"></div>
       </div>
       <div className="flex flex-col items-center text-center max-w-2xl text-white">
