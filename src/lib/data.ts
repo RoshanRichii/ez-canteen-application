@@ -25,7 +25,7 @@ export const menuItems: MenuItem[] = [
     description:
       "Grilled chicken, mixed greens, and ranch dressing in a warm tortilla.",
     price: 6.5,
-    image: "https://images.unsplash.com/photo-1607599643202-6a02766f6de1?q=80&w=2787&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1528735602780-2552042fa3a8?q=80&w=2940&auto=format&fit=crop",
     canteen: "north",
   },
   {
