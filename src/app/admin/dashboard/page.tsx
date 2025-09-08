@@ -10,7 +10,6 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MenuManager } from "@/components/admin/MenuManager";
 import { OrderViewer } from "@/components/admin/OrderViewer";
-import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { LayoutDashboard, LogOut } from "lucide-react";
 import { useCanteen } from "@/providers/CanteenProvider";
@@ -33,7 +32,7 @@ export default function AdminDashboardPage() {
   };
 
   const getTabs = () => {
-    if (adminRole === 'ultimate') {
+    if (adminRole === 'ultimate' || adminRole === 'north' || adminRole === 'south') {
       return (
         <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="orders">Live Orders</TabsTrigger>
@@ -46,7 +45,7 @@ export default function AdminDashboardPage() {
   
   const getDefaultTab = () => {
      if (adminRole === 'north' || adminRole === 'south') {
-      return 'menu';
+      return 'orders';
     }
     return 'orders';
   }
@@ -93,7 +92,7 @@ export default function AdminDashboardPage() {
                 <CardTitle>Menu Management</CardTitle>
                 <CardDescription>
                   Add, edit, or remove items from the canteen menus.
-                </CardDescription>
+                </Description>
               </CardHeader>
               <CardContent>
                 <MenuManager />

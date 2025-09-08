@@ -117,6 +117,9 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
     if (cart.length === 0) return;
     const newOrder: Order = {
       id: new Date().getTime().toString(),
+      userId: 'user123', // Static for now, would be dynamic in a real app
+      userName: 'Test User', // Static for now
+      canteen: cart[0].canteen,
       items: cart,
       total: cartTotal,
       date: new Date(),

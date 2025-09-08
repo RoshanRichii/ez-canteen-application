@@ -88,6 +88,9 @@ export interface CartItem extends MenuItem {
 
 export interface Order {
   id: string;
+  userId: string;
+  userName: string;
+  canteen: "north" | "south";
   items: CartItem[];
   total: number;
   date: Date;
