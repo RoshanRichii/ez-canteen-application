@@ -19,8 +19,8 @@ interface CanteenContextType {
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
-  addMenuItem: (item: Omit<MenuItem, "id" | 'image'>) => void;
-  updateMenuItem: (item: MenuItem) => void;
+  addMenuItem: (item: Omit<MenuItem, "id">) => void;
+  updateMenuItem: (item: Omit<MenuItem, "id"> & { id: number }) => void;
   deleteMenuItem: (itemId: number) => void;
   updateOrderStatus: (orderId: string, status: OrderStatus) => void;
   login: (role: UserRole) => void;
@@ -161,16 +161,15 @@ export const CanteenProvider = ({ children }: { children: ReactNode }) => {
 
   const clearCart = () => setCart([]);
 
-  const addMenuItem = (item: Omit<MenuItem, "id" | 'image'>) => {
+  const addMenuItem = (item: Omit<MenuItem, "id">) => {
     const newItem: MenuItem = { 
       ...item, 
       id: new Date().getTime(),
-      image: `https://picsum.photos/seed/${item.name.replace(/\s/g, '-')}/600/400`
     };
     setMenuItems((prev) => [...prev, newItem]);
   };
 
-  const updateMenuItem = (updatedItem: MenuItem) => {
+  const updateMenuItem = (updatedItem: Omit<MenuItem, "id"> & { id: number }) => {
     setMenuItems((prev) =>
       prev.map((item) => (item.id === updatedItem.id ? updatedItem : item))
     );

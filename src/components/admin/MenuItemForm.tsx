@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,7 @@ export function MenuItemForm({
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
+  const [image, setImage] = useState("");
   const [canteen, setCanteen] = useState<"north" | "south">("north");
 
   useEffect(() => {
@@ -38,11 +40,13 @@ export function MenuItemForm({
       setName(item.name);
       setPrice(item.price.toString());
       setDescription(item.description);
+      setImage(item.image);
       setCanteen(item.canteen);
     } else {
       setName("");
       setPrice("");
       setDescription("");
+      setImage("");
       setCanteen(defaultCanteen);
     }
   }, [item, isOpen, adminRole]);
@@ -53,6 +57,7 @@ export function MenuItemForm({
       name,
       price: parseFloat(price),
       description,
+      image,
       canteen,
     };
 
@@ -114,6 +119,19 @@ export function MenuItemForm({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 className="col-span-3"
+                required
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="image" className="text-right">
+                Image URL
+              </Label>
+              <Input
+                id="image"
+                value={image}
+                onChange={(e) => setImage(e.target.value)}
+                className="col-span-3"
+                placeholder="https://example.com/image.jpg"
                 required
               />
             </div>
