@@ -18,7 +18,7 @@ export const menuItems: MenuItem[] = [
     price: 150,
     canteen: "north",
     image:
-      "traditional-indian-thali-platter-presenting-various-curries-and-naan-bread-photo.jpg",
+      "https://images.unsplash.com/photo-1680993032090-1ef7ea9b51e5?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
   },
   {
     id: 2,
