@@ -187,6 +187,11 @@ export function AuthForm({ type }: AuthFormProps) {
               </Link>
             </p>
           )}
+           {type === 'admin-login' && (
+             <Button variant="link" asChild>
+                <Link href="/">Back to Home</Link>
+             </Button>
+           )}
         </CardFooter>
       </form>
     </Card>
